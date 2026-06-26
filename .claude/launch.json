@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "matchmaker",
+      "runtimeExecutable": "ruby",
+      "runtimeArgs": ["/Users/ryansundiman/Documents/Tech Tech/Claude Code/Matchmaker Web/serve.rb"],
+      "port": 8765,
+      "autoPort": true
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TABLET MATCHMAKER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ LANDING ══ -->
+  <section id="landing" class="screen active">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="landing-inner">
+      <div class="landing-glass">
+        <div class="badge">✦ REKOMENDASI JUJUR DARI PENGALAMAN LANGSUNG</div>
+        <h1>BINGUNG MAU<br /><span class="accent">BELI TABLET</span> APA?</h1>
+        <p class="subtitle">
+          Bukan sekadar lihat spesifikasi di atas kertas.<br />
+          Rekomendasi berdasarkan <strong>skenario pemakaian kamu yang nyata</strong> — biar gak salah beli.
+        </p>
+        <div class="features">
+          <div class="feat"><span>🎯</span><span>SESUAI KEBUTUHAN NYATA</span></div>
+          <div class="feat"><span>💸</span><span>SESUAI BUDGET KAMU</span></div>
+          <div class="feat"><span>🔬</span><span>OPINI JUJUR LANGSUNG</span></div>
+        </div>
+        <button class="btn-primary" onclick="startQuiz()">MULAI CARI TABLET</button>
+        <p class="hint">~1 MENIT · GRATIS · TANPA DAFTAR</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ QUIZ ══ -->
+  <section id="quiz" class="screen">
+    <div class="quiz-header">
+      <button class="btn-back" id="btn-back" onclick="goBack()">← KEMBALI</button>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="progress-label" id="progress-label">1 / 3</span>
+    </div>
+
+    <div class="quiz-body">
+
+      <!-- STEP 1 — Budget Range -->
+      <div class="step active" data-step="1">
+        <div class="step-inner">
+          <div class="step-number">LANGKAH 1 DARI 3</div>
+          <div class="step-icon">💰</div>
+          <h2>BUDGET KAMU BERAPA?</h2>
+          <p class="step-desc">Geser untuk menentukan rentang harga yang nyaman.</p>
+
+          <div class="budget-display">
+            <span id="budget-min-label">Rp 1 Juta</span>
+            <span class="budget-sep">—</span>
+            <span id="budget-max-label">Rp 10 Juta+</span>
+          </div>
+
+          <div class="range-wrap">
+            <div class="range-track">
+              <div class="range-fill" id="range-fill"></div>
+            </div>
+            <input type="range" id="range-min" min="1" max="10" value="1" step="1" oninput="updateBudget()" />
+            <input type="range" id="range-max" min="1" max="10" value="10" step="1" oninput="updateBudget()" />
+          </div>
+
+          <div class="budget-ticks">
+            <span>1 JT</span><span>2 JT</span><span>3 JT</span><span>4 JT</span><span>5 JT</span>
+            <span>6 JT</span><span>7 JT</span><span>8 JT</span><span>9 JT</span><span>10 JT+</span>
+          </div>
+        </div>
+
+        <button class="btn-next" onclick="nextStep()">LANJUT →</button>
+      </div>
+
+      <!-- STEP 2 — Skenario -->
+      <div class="step" data-step="2">
+        <div class="step-inner">
+          <div class="step-number">LANGKAH 2 DARI 3</div>
+          <div class="step-icon">🎬</div>
+          <h2>PALING SERING DIPAKAI UNTUK APA?</h2>
+          <p class="step-desc">Pilih maksimal 3 yang paling menggambarkan kamu.</p>
+          <div class="options-grid grid-3">
+            <button class="opt multi" data-key="scenario" data-val="nonton" onclick="toggleMulti(this)">
+              <span class="opt-emoji">📺</span>
+              <span class="opt-main">NONTON</span>
+              <span class="opt-sub">Film, YouTube, streaming</span>
+            </button>
+            <button class="opt multi" data-key="scenario" data-val="game" onclick="toggleMulti(this)">
+              <span class="opt-emoji">🎮</span>
+              <span class="opt-main">GAME</span>
+              <span class="opt-sub">Mobile gaming</span>
+            </button>
+            <button class="opt multi" data-key="scenario" data-val="anak" onclick="toggleMulti(this)">
+              <span class="opt-emoji">👶</span>
+              <span class="opt-main">UNTUK ANAK</span>
+              <span class="opt-sub">Edukasi & hiburan anak</span>
+            </button>
+            <button class="opt multi" data-key="scenario" data-val="gambar" onclick="toggleMulti(this)">
+              <span class="opt-emoji">🎨</span>
+              <span class="opt-main">GAMBAR</span>
+              <span class="opt-sub">Ilustrasi, sketching, desain</span>
+            </button>
+            <button class="opt multi" data-key="scenario" data-val="office" onclick="toggleMulti(this)">
+              <span class="opt-emoji">💼</span>
+              <span class="opt-main">OFFICE</span>
+              <span class="opt-sub">Dokumen, Excel, email</span>
+            </button>
+            <button class="opt multi" data-key="scenario" data-val="editfoto" onclick="toggleMulti(this)">
+              <span class="opt-emoji">📷</span>
+              <span class="opt-main">EDIT FOTO</span>
+              <span class="opt-sub">Lightroom, Snapseed, dll</span>
+            </button>
+            <button class="opt multi" data-key="scenario" data-val="editvideo" onclick="toggleMulti(this)">
+              <span class="opt-emoji">🎬</span>
+              <span class="opt-main">EDIT VIDEO</span>
+              <span class="opt-sub">CapCut, Kinemaster, dll</span>
+            </button>
+            <button class="opt multi" data-key="scenario" data-val="nyatet" onclick="toggleMulti(this)">
+              <span class="opt-emoji">✏️</span>
+              <span class="opt-main">NYATET</span>
+              <span class="opt-sub">Handwriting, stylus, kuliah</span>
+            </button>
+            <button class="opt multi" data-key="scenario" data-val="meeting" onclick="toggleMulti(this)">
+              <span class="opt-emoji">📹</span>
+              <span class="opt-main">VIRTUAL MEETING</span>
+              <span class="opt-sub">Zoom, Meet, Teams</span>
+            </button>
+          </div>
+        </div>
+        <button class="btn-next" id="btn-next-2" onclick="nextStep()" disabled>LANJUT →</button>
+      </div>
+
+      <!-- STEP 3 — Spec Priority -->
+      <div class="step" data-step="3">
+        <div class="step-inner">
+          <div class="step-number">LANGKAH 3 DARI 3</div>
+          <div class="step-icon">⭐</div>
+          <h2>SPEC APA YANG PALING PENTING BUAT KAMU?</h2>
+          <p class="step-desc">Pilih maksimal 3. Ini yang akan diprioritaskan.</p>
+          <div class="options-grid grid-4">
+            <button class="opt multi" data-key="spec" data-val="layar" onclick="toggleMulti(this)">
+              <span class="opt-emoji">🖥️</span>
+              <span class="opt-main">LAYAR</span>
+              <span class="opt-sub">Resolusi, refresh rate</span>
+            </button>
+            <button class="opt multi" data-key="spec" data-val="processor" onclick="toggleMulti(this)">
+              <span class="opt-emoji">⚡</span>
+              <span class="opt-main">PROCESSOR</span>
+              <span class="opt-sub">Kecepatan & performa</span>
+            </button>
+            <button class="opt multi" data-key="spec" data-val="ram" onclick="toggleMulti(this)">
+              <span class="opt-emoji">🧠</span>
+              <span class="opt-main">RAM</span>
+              <span class="opt-sub">Multitasking lancar</span>
+            </button>
+            <button class="opt multi" data-key="spec" data-val="storage" onclick="toggleMulti(this)">
+              <span class="opt-emoji">💾</span>
+              <span class="opt-main">STORAGE</span>
+              <span class="opt-sub">Ruang penyimpanan</span>
+            </button>
+            <button class="opt multi" data-key="spec" data-val="speaker" onclick="toggleMulti(this)">
+              <span class="opt-emoji">🔊</span>
+              <span class="opt-main">SPEAKER</span>
+              <span class="opt-sub">Kualitas audio</span>
+            </button>
+            <button class="opt multi" data-key="spec" data-val="network" onclick="toggleMulti(this)">
+              <span class="opt-emoji">📡</span>
+              <span class="opt-main">KONEKTIVITAS</span>
+              <span class="opt-sub">4G, WiFi, Bluetooth</span>
+            </button>
+            <button class="opt multi" data-key="spec" data-val="battery" onclick="toggleMulti(this)">
+              <span class="opt-emoji">🔋</span>
+              <span class="opt-main">BATERAI</span>
+              <span class="opt-sub">Daya tahan seharian</span>
+            </button>
+            <button class="opt multi" data-key="spec" data-val="desain" onclick="toggleMulti(this)">
+              <span class="opt-emoji">✨</span>
+              <span class="opt-main">DESAIN</span>
+              <span class="opt-sub">Build quality, material</span>
+            </button>
+          </div>
+        </div>
+        <button class="btn-next" id="btn-next-3" onclick="nextStep()" disabled>CARI TABLET →</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ LOADING ══ -->
+  <section id="loading" class="screen">
+    <div class="loading-inner">
+      <div class="clay-blob"></div>
+      <p class="loading-text">LAGI NYARIIIN YANG PALING COCOK...</p>
+    </div>
+  </section>
+
+  <!-- ══ RESULTS ══ -->
+  <section id="results" class="screen">
+    <div class="results-header">
+      <h2>REKOMENDASI TABLET BUAT KAMU 🎯</h2>
+      <p id="results-subtitle" class="results-sub"></p>
+    </div>
+
+    <!-- Compare bar -->
+    <div class="compare-bar" id="compare-bar">
+      <div class="compare-bar-inner">
+        <span id="compare-count">Pilih 2 tablet untuk dibandingkan</span>
+        <button class="btn-compare" id="btn-compare" onclick="showCompare()" disabled>BANDINGKAN</button>
+      </div>
+    </div>
+
+    <div id="results-list" class="results-list"></div>
+
+    <div class="results-footer">
+      <button class="btn-secondary" onclick="restart()">← MULAI ULANG</button>
+    </div>
+  </section>
+
+  <!-- ══ COMPARE ══ -->
+  <section id="compare" class="screen">
+    <div class="compare-header">
+      <button class="btn-back-compare" onclick="showScreen('results')">← KEMBALI</button>
+      <h2>PERBANDINGAN TABLET</h2>
+    </div>
+    <div id="compare-table-wrap" class="compare-table-wrap"></div>
+  </section>
+
+  <!-- ══ NO RESULTS ══ -->
+  <section id="noresults" class="screen">
+    <div class="noresults-inner">
+      <div class="nr-icon">😅</div>
+      <h2>TIDAK ADA YANG COCOK</h2>
+      <p>Budget atau filter kamu terlalu spesifik. Coba ubah rentang harga dan cari lagi.</p>
+      <button class="btn-primary" onclick="restart()">COBA LAGI</button>
+    </div>
+  </section>
+
+  <script src="data/devices.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
